@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>💗</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff8fc7, #ffd6ea);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    button {
+      padding: 18px 35px;
+      font-size: 22px;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      background: white;
+      color: #ff2f7d;
+      font-weight: bold;
+      z-index: 2;
+    }
+
+    #text {
+      position: fixed;
+      bottom: 40px;
+      font-size: 24px;
+      font-weight: bold;
+      color: #b1004b;
+      text-align: center;
+      z-index: 2;
+      padding: 0 20px;
+    }
+
+    #topText {
+      position: fixed;
+      top: 60px;
+      font-size: 42px;
+      font-weight: 900;
+      color: #ff005d;
+      text-align: center;
+      z-index: 2;
+      width: 100%;
+      padding: 0 20px;
+    }
+
+    .floatItem {
+      position: absolute;
+      font-size: 20px;
+      animation: float 6s linear infinite;
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh); }
+      100% { transform: translateY(-10vh); }
+    }
+  </style>
+</head>
+
+<body>
+
+<button id="btn" onclick="next()">💗 Tıkla 💗</button>
+
+<div id="topText"></div>
+<div id="text">Tıkla</div>
+
+<script>
+  const hearts = ["💗", "🤍"];
+  const letters = ["İ", "B"];
+
+  // Kalpler + harfler
+  for (let i = 0; i < 90; i++) {
+    const el = document.createElement("div");
+    el.className = "floatItem";
+
+    const isLetter = Math.random() < 0.35;
+
+    el.innerText = isLetter
+      ? letters[Math.floor(Math.random() * letters.length)]
+      : hearts[Math.floor(Math.random() * hearts.length)];
+
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.fontSize = (12 + Math.random() * 28) + "px";
+    el.style.animationDuration = (3 + Math.random() * 5) + "s";
+
+    document.body.appendChild(el);
+  }
+
+  const messages = [
+    "Hazır mısın?",
+    "Cevabımı söylüyorum",
+    "Yakışıklım benim",
+    "Çok tatlısın ya",
+    "Seni yerim",
+    "Isırırım",
+    "Islatırım",
+    "ÖPERİMMMMMMMM",
+    "dur cevabı unuttum",
+    "şeyy",
+    "biraz sabret",
+    "evet aşkım biraz sabret",
+    "az kaldı az",
+    "çok az kaldı",
+    "şeyyy",
+    "hadi hadi tamam",
+    "ama şey",
+    "cevabım",
+    "kararım",
+    "düşünüyorummmmmmmmmmm",
+    "EVET!!!!",
+    "Numaranı veriyor musun yoksa polis mi çağırayım?"
+  ];
+
+  let i = 0;
+
+  function next() {
+    const text = document.getElementById("text");
+    const topText = document.getElementById("topText");
+
+    const msg = messages[i];
+
+    if (msg === "EVET!!!!") {
+      topText.innerText = "EVET!!!!";
+      text.innerText = "";
+    }
+    else if (msg.includes("Numaranı")) {
+      topText.innerText = "Numaranı veriyor musun yoksa polis mi çağırayım?";
+      text.innerText = "";
+    }
+    else {
+      text.innerText = msg;
+      topText.innerText = "";
+    }
+
+    i++;
+
+    if (i >= messages.length) {
+      i = messages.length - 1;
+    }
+  }
+</script>
+
+</body>
+</html>
